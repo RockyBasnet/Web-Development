@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 0px #aaa;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Registration Form</h2>
+        <form id="studentForm" method="post" action="submit_student.php" onsubmit="return validateForm()">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name">
+            <span class="error" id="nameError"></span>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">
+            <span class="error" id="dobError"></span>
+
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male"> Male
+            <input type="radio" id="female" name="gender" value="Female"> Female
+            <span class="error" id="genderError"></span>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <span class="error" id="emailError"></span>
+
+            <label for="mobile">Mobile:</label>
+            <input type="text" id="mobile" name="mobile">
+            <span class="error" id="mobileError"></span>
+
+            <label for="program">Program:</label>
+            <input type="text" id="program" name="program">
+            <span class="error" id="programError"></span>
+
+            <label for="batch">Batch:</label>
+            <input type="text" id="batch" name="batch">
+            <span class="error" id="batchError"></span>
+
+            <label for="semester">Semester:</label>
+            <input type="text" id="semester" name="semester">
+            <span class="error" id="semesterError"></span>
+
+            <label for="regno">Registration Number:</label>
+            <input type="text" id="regno" name="regno">
+            <span class="error" id="regnoError"></span>
+
+            <input type="submit" value="Register">
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll('.error').forEach(e => e.textContent = '');
+
+            // Name validation
+            let name = document.getElementById('name').value;
+            if(name.trim() === '') {
+                document.getElementById('nameError').textContent = "Name is required";
+                isValid = false;
+            }
+
+            // DOB validation
+            let dob = document.getElementById('dob').value;
+            if(dob === '') {
+                document.getElementById('dobError').textContent = "Date of birth is required";
+                isValid = false;
+            }
+
+            // Gender validation
+            let genderMale = document.getElementById('male').checked;
+            let genderFemale = document.getElementById('female').checked;
+            if(!genderMale && !genderFemale) {
+                document.getElementById('genderError').textContent = "Gender is required";
+                isValid = false;
+            }
+
+            // Email validation
+            let email = document.getElementById('email').value;
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if(email.trim() === '') {
+                document.getElementById('emailError').textContent = "Email is required";
+                isValid = false;
+            } else if(!email.match(emailPattern)) {
+                document.getElementById('emailError').textContent = "Invalid email format";
+                isValid = false;
+            }
+
+            // Mobile validation
+            let mobile = document.getElementById('mobile').value;
+            let mobilePattern = /^[0-9]{10,12}$/;
+            if(mobile.trim() === '') {
+                document.getElementById('mobileError').textContent = "Mobile is required";
+                isValid = false;
+            } else if(!mobile.match(mobilePattern)) {
+                document.getElementById('mobileError').textContent = "Invalid mobile number";
+                isValid = false;
+            }
+
+            // Program validation
+            if(document.getElementById('program').value.trim() === '') {
+                document.getElementById('programError').textContent = "Program is required";
+                isValid = false;
+            }
+
+            // Batch validation
+            if(document.getElementById('batch').value.trim() === '') {
+                document.getElementById('batchError').textContent = "Batch is required";
+                isValid = false;
+            }
+
+            // Semester validation
+            if(document.getElementById('semester').value.trim() === '') {
+                document.getElementById('semesterError').textContent = "Semester is required";
+                isValid = false;
+            }
+
+            // Registration number validation
+            if(document.getElementById('regno').value.trim() === '') {
+                document.getElementById('regnoError').textContent = "Registration number is required";
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+</body>
+</html>
